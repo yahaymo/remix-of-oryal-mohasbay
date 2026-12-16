@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "المحاسب الذكي — نظام إدارة المصنع والحسابات",
+  "short_name": "المحاسب الذكي",
+  "description": "نظام متكامل للمبيعات والمشتريات والمالية والإنتاج والعمال.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0f1a4d",
+  "theme_color": "#0f1a4d",
+  "categories": ["business", "finance", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "لوحة التحكم", "short_name": "الرئيسية", "url": "/dashboard", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "البيع السريع", "short_name": "بيع سريع", "url": "/sales/quick", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "فواتير المبيعات", "short_name": "المبيعات", "url": "/sales/invoices", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

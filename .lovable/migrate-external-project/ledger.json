@@ -1,0 +1,104 @@
+{
+  "source": "code-archive",
+  "archive": "bnhael-hael-main.zip",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "bnhael-hael-main.zip",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Copy application routes, components, assets, styles, and libraries into the project and install missing dependencies."
+    },
+    {
+      "capability": "schema",
+      "source": "drizzle/schema.ts + drizzle/migrations/*",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Recreate full database schema, views, functions, RLS policies, and grants in Lovable Cloud."
+    },
+    {
+      "capability": "records",
+      "source": "absent",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request CSV or JSON record exports after preview if the user wants existing records imported."
+    },
+    {
+      "capability": "auth_identities",
+      "source": "absent",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Enable email/password and social auth in Lovable Cloud; request user export after preview if existing accounts need migration."
+    },
+    {
+      "capability": "authorization",
+      "source": "drizzle/schema.ts + RLS policies",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Apply RLS policies and role-based permissions in Lovable Cloud."
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "none_detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "external_providers",
+      "source": "none_detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "none_detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "callbacks",
+      "source": "Lovable Cloud Auth",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Configured via Lovable Cloud Auth."
+    },
+    {
+      "capability": "webhooks",
+      "source": "none_detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "schedules",
+      "source": "none_detected",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "secrets",
+      "source": "none_required",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None."
+    },
+    {
+      "capability": "cutover",
+      "source": "Lovable Cloud",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Publish app after verification."
+    },
+    {
+      "capability": "verification",
+      "source": "build + runtime + CRUD",
+      "outcome": "verify",
+      "status": "pending",
+      "next_action": "Verify build, routes, auth, and database operations."
+    }
+  ]
+}

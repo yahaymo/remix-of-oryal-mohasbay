@@ -1,0 +1,2 @@
+- User deletion and admin password resets go only through admin-checked server functions in `users.functions.ts`; `user-admin.ts` rules refuse self-deletion, deleting the last admin and dropping your own admin role, so the program never loses its last administrator.
+- Outside loans and piece jobs affect cash/worker balances only via `account_movements_base` / `v_worker_ledger`, never expenses, so profit is untouched.

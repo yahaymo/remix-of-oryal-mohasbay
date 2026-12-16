@@ -1,0 +1,266 @@
+@import "@fontsource/cairo/600.css";
+@import "@fontsource/cairo/700.css";
+@import "@fontsource/cairo/800.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * المحاسب الذكي — design system
+ * Deep navy ledger + brass gold accents. Arabic-first typography.
+ * All colors are oklch and exposed as semantic tokens.
+ */
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  --font-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-gold-soft: var(--gold-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-muted: var(--sidebar-muted);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+}
+
+:root {
+  --radius: 0.85rem;
+  --background: oklch(0.972 0.005 240);
+  --foreground: oklch(0.24 0.035 248);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.035 248);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.035 248);
+  --primary: oklch(0.34 0.07 245);
+  --primary-foreground: oklch(0.985 0.004 240);
+  --secondary: oklch(0.945 0.012 240);
+  --secondary-foreground: oklch(0.3 0.06 245);
+  --muted: oklch(0.955 0.008 240);
+  --muted-foreground: oklch(0.52 0.025 245);
+  --accent: oklch(0.95 0.035 80);
+  --accent-foreground: oklch(0.38 0.07 65);
+  --gold: oklch(0.72 0.115 75);
+  --gold-foreground: oklch(0.22 0.04 60);
+  --gold-soft: oklch(0.95 0.04 82);
+  --success: oklch(0.55 0.12 160);
+  --success-foreground: oklch(0.985 0.01 160);
+  --success-soft: oklch(0.95 0.04 160);
+  --warning: oklch(0.6 0.13 65);
+  --warning-soft: oklch(0.95 0.05 80);
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: oklch(0.985 0.01 25);
+  --destructive-soft: oklch(0.95 0.035 25);
+  --info: oklch(0.52 0.12 250);
+  --info-soft: oklch(0.95 0.03 250);
+  --border: oklch(0.905 0.012 240);
+  --input: oklch(0.88 0.015 240);
+  --ring: oklch(0.72 0.115 75);
+  --chart-1: oklch(0.34 0.07 245);
+  --chart-2: oklch(0.72 0.115 75);
+  --chart-3: oklch(0.55 0.12 160);
+  --chart-4: oklch(0.55 0.19 25);
+  --chart-5: oklch(0.52 0.12 250);
+  --sidebar: oklch(0.255 0.055 245);
+  --sidebar-foreground: oklch(0.96 0.01 240);
+  --sidebar-primary: oklch(0.78 0.11 78);
+  --sidebar-primary-foreground: oklch(0.22 0.04 60);
+  --sidebar-accent: oklch(0.32 0.06 245);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(0.36 0.05 245);
+  --sidebar-ring: oklch(0.72 0.115 75);
+  --sidebar-muted: oklch(0.72 0.03 240);
+
+  --shadow-card: 0 1px 2px oklch(0.3 0.05 245 / 0.05), 0 8px 24px -12px oklch(0.3 0.05 245 / 0.12);
+  --shadow-lift: 0 2px 4px oklch(0.3 0.05 245 / 0.06), 0 18px 40px -16px oklch(0.3 0.05 245 / 0.25);
+  --gradient-ledger: linear-gradient(135deg, oklch(0.3 0.065 245) 0%, oklch(0.38 0.075 240) 60%, oklch(0.45 0.08 225) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.78 0.11 80) 0%, oklch(0.66 0.12 65) 100%);
+  --gradient-navy: linear-gradient(160deg, oklch(0.3 0.07 248) 0%, oklch(0.22 0.05 250) 100%);
+  --gradient-cream: linear-gradient(180deg, oklch(0.995 0.012 85) 0%, oklch(0.955 0.04 82) 100%);
+  --shadow-gold: 0 6px 18px -6px oklch(0.62 0.12 70 / 0.55);
+  --bar-navy-top: oklch(0.3 0.07 248);
+  --bar-navy-bottom: oklch(0.6 0.08 245);
+  --bar-gold-top: oklch(0.72 0.11 75);
+  --bar-gold-bottom: oklch(0.88 0.06 85);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+
+  input[type="number"] {
+    direction: ltr;
+    text-align: right;
+  }
+}
+
+@layer components {
+  .ledger-hero {
+    background: var(--gradient-ledger);
+    color: var(--primary-foreground);
+  }
+
+  .gold-bar {
+    background: var(--gradient-gold);
+  }
+
+  .navy-panel {
+    background: var(--gradient-navy);
+    color: var(--sidebar-foreground);
+  }
+
+  .cream-card {
+    background: var(--gradient-cream);
+  }
+
+  /* Curved gold band under the navy header. */
+  .header-swoosh {
+    height: 7px;
+    background: var(--gradient-gold);
+    clip-path: ellipse(70% 100% at 50% 0%);
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .field-select {
+    @apply flex h-10 w-full rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs outline-none transition focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60;
+  }
+
+  /* Wrong input: red border + soft red glow on the field, label turns red, short shake. */
+  .field-wrap[data-invalid] input,
+  .field-wrap[data-invalid] select,
+  .field-wrap[data-invalid] textarea,
+  [data-invalid] > input,
+  [data-invalid] > select,
+  input[aria-invalid="true"],
+  select[aria-invalid="true"] {
+    border-color: var(--destructive);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 18%, transparent);
+    background-color: var(--destructive-soft);
+  }
+  .field-wrap[data-invalid] > label {
+    color: var(--destructive);
+  }
+  .field-wrap[data-invalid] {
+    animation: field-shake 0.35s ease-in-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .field-wrap[data-invalid] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes field-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
