@@ -26,14 +26,24 @@ jobs:
       - name: Build SPA web app
         run: npm run build:spa
 
-      - name: Verify SPA build
+      - name: Prepare web assets
         run: |
-          if [ ! -f dist/index.html ]; then
-            echo "ERROR: dist/index.html not found!"
-            ls -la dist
+          echo "Checking dist output..."
+          ls -la dist dist/client 2>/dev/null || true
+
+          HTML_FILE=$(find dist -maxdepth 3 -type f \( -name "index.html" -o -name "_shell.html" \) | head -n 1)
+          if [ -z "$HTML_FILE" ]; then
+            echo "ERROR: No HTML file found in dist!"
             exit 1
           fi
-          echo "SPA build OK: dist/index.html exists"
+
+          WEB_DIR=$(dirname "$HTML_FILE")
+          if [ "$(basename "$HTML_FILE")" = "_shell.html" ]; then
+            cp "$HTML_FILE" "$WEB_DIR/index.html"
+          fi
+
+          echo "Using WEB_DIR=$WEB_DIR"
+          echo "WEB_DIR=$WEB_DIR" >> $GITHUB_ENV
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -47,13 +57,16 @@ jobs:
       - name: Accept Android licenses
         run: yes | sdkmanager --licenses || true
 
-      - name: Setup Capacitor (local, no remote URL)
+      - name: Setup Capacitor (local files only)
         run: |
-          cat << 'EOF' > capacitor.config.json
+          cat << EOF > capacitor.config.json
           {
             "appId": "com.bnhae.ledgergarden",
-            "appName": "Oryal Mohasbay",
-            "webDir": "dist"
+            "appName": "المحاسب الذكي",
+            "webDir": "$WEB_DIR",
+            "server": {
+              "androidScheme": "https"
+            }
           }
           EOF
           npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
