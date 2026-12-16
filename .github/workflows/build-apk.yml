@@ -23,6 +23,18 @@ jobs:
           rm -f package-lock.json bun.lock
           npm install --legacy-peer-deps
 
+      - name: Build SPA web app
+        run: npm run build:spa
+
+      - name: Verify SPA build
+        run: |
+          if [ ! -f dist/index.html ]; then
+            echo "ERROR: dist/index.html not found!"
+            ls -la dist
+            exit 1
+          fi
+          echo "SPA build OK: dist/index.html exists"
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -35,28 +47,15 @@ jobs:
       - name: Accept Android licenses
         run: yes | sdkmanager --licenses || true
 
-      - name: Setup Capacitor with Remote URL
+      - name: Setup Capacitor (local, no remote URL)
         run: |
-          # إنشاء مجلد وهمي لتجاوز فحص webDir
-          mkdir -p dist
-          echo '<html><body>Loading...</body></html>' > dist/index.html
-
           cat << 'EOF' > capacitor.config.json
           {
             "appId": "com.bnhae.ledgergarden",
             "appName": "Oryal Mohasbay",
-            "webDir": "dist",
-            "server": {
-              "url": "https://bnhae1-hael.lovable.app",
-              "cleartext": false,
-              "allowNavigation": [
-                "bnhae1-hael.lovable.app",
-                "*.lovable.app"
-              ]
-            }
+            "webDir": "dist"
           }
           EOF
-
           npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
           npx cap add android
           npx cap sync android
